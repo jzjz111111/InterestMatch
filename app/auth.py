@@ -17,12 +17,19 @@ def register_post():
     username = request.form.get('username')
     password = request.form.get('password')
     nickname = request.form.get('nickname', '新用户')
+    gender = request.form.get('gender', '')  # 新增
+    age = request.form.get('age', 0)  # 新增
 
     user = User.query.filter_by(username=username).first()
     if user:
         return '用户名已存在，请重新注册！', 400
 
-    new_user = User(username=username, nickname=nickname)
+    new_user = User(
+        username=username,
+        nickname=nickname,
+        gender=gender,      # 新增
+        age=int(age) if age else 0  # 新增
+    )
     new_user.set_password(password)
     db.session.add(new_user)
     db.session.commit()
@@ -50,7 +57,7 @@ def login():
             return redirect(url_for('main.index'))
         else:
             # 简单的错误提示（后续可以让前端同学美化）
-            return '用户名或密码错误，请重试！', 400
+            return render_template('auth/login.html', error_msg='用户名或密码错误，请重试！')
 
     # 如果是 GET 请求，就显示登录页面
     return render_template('auth/login.html')

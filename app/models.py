@@ -17,6 +17,8 @@ class User(db.Model, UserMixin):
     password_hash = db.Column(db.String(128), nullable=False)
     nickname = db.Column(db.String(64), default='新用户')
     bio = db.Column(db.Text, default='')  # 这就是用户填的“兴趣描述”，核心字段！
+    gender = db.Column(db.String(10), default='')  # '男' 或 '女'
+    age = db.Column(db.Integer, default=0)
 
     def set_password(self, password):
         """对密码进行哈希加密，绝对不存明文"""

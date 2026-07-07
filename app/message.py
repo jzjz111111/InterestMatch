@@ -11,11 +11,32 @@ message_bp = Blueprint('message', __name__)
 @message_bp.route('/messages')
 @login_required
 def inbox():
-    # 查询所有发给当前用户的消息，按时间倒序（最新的在前）
-    messages = Message.query.filter_by(receiver_id=current_user.id) \
-        .order_by(Message.timestamp.desc()).all()
-    return render_template('message/inbox.html', messages=messages)
+    # 找出所有和当前用户有过对话的人（不重复）
+    # 方法：找出所有收件人为自己 或 发件人为自己的消息，按对方ID去重
+    from sqlalchemy import or_, desc
 
+    # 查询所有相关消息，按时间倒序
+    all_msgs = Message.query.filter(
+        or_(Message.receiver_id == current_user.id, Message.sender_id == current_user.id)
+    ).order_by(desc(Message.timestamp)).all()
+
+    # 用字典记录每个对话对象的最新消息
+    chat_dict = {}
+    for msg in all_msgs:
+        # 找出对方ID
+        other_id = msg.sender_id if msg.receiver_id == current_user.id else msg.receiver_id
+        # 如果这个对话还没记录过（由于已经按时间倒序，第一次记录的就是最新的）
+        if other_id not in chat_dict:
+            other_user = User.query.get(other_id)
+            chat_dict[other_id] = {
+                'user_id': other_id,
+                'username': other_user.username,
+                'latest_msg': msg.content[:30]  # 截取前30字
+            }
+
+    # 转成列表传给前端
+    chat_box_list = list(chat_dict.values())
+    return render_template('message/inbox.html', chat_box_list=chat_box_list)
 
 # ---------- 发送消息页面（GET） + 处理发送（POST） ----------
 @message_bp.route('/messages/send/<int:user_id>', methods=['GET', 'POST'])
@@ -42,11 +63,11 @@ def send_message(user_id):
         db.session.add(new_msg)
         db.session.commit()
 
-        # 发送成功，跳回收件箱
-        return redirect(url_for('message.inbox'))
+        # 发送成功后跳转到聊天页面
+        return redirect(url_for('message.chat', user_id=receiver.id))
 
     # GET 请求：显示发送消息的页面
-    return render_template('message/send.html', receiver=receiver)
+    return render_template('message/send.html', target_user=receiver, chat_records=[])
 
 
 # ---------- 查看消息详情（并自动标记为已读） ----------
@@ -66,3 +87,26 @@ def detail(msg_id):
         return "无权查看此消息", 403
 
     return render_template('message/detail.html', msg=msg)
+
+
+@message_bp.route('/chat/<int:user_id>')
+@login_required
+def chat(user_id):
+    target_user = User.query.get_or_404(user_id)
+
+    # 查询双方的聊天记录（我发给对方的 + 对方发给我的）
+    chat_history = Message.query.filter(
+        ((Message.sender_id == current_user.id) & (Message.receiver_id == user_id)) |
+        ((Message.sender_id == user_id) & (Message.receiver_id == current_user.id))
+    ).order_by(Message.timestamp.asc()).all()
+
+    # 转换成前端需要的格式
+    chat_records = []
+    for msg in chat_history:
+        chat_records.append({
+            'content': msg.content,
+            'send_time': msg.timestamp.strftime('%Y-%m-%d %H:%M'),
+            'is_self': (msg.sender_id == current_user.id)
+        })
+
+    return render_template('message/send.html', target_user=target_user, chat_records=chat_records)

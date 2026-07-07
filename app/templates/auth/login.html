@@ -5,7 +5,7 @@
     <div class="card">
         <h3 class="card-title">用户登录</h3>
         <!-- method="post" 提交数据到后端 -->
-        <form method="post">
+        <form method="post" action="{{url_for('auth.login')}}">
             <!-- name="username" 后端通过request.form["username"]取值 -->
             <div class="form-item">
                 <label>用户名</label>
@@ -26,7 +26,7 @@
         {% endif %}
 
         <p class="tip-text text-center mt-3">
-            还没有账号？<a href="{{ url_for('register') }}">立即注册</a>
+            还没有账号？<a href="{{ url_for('auth.register') }}">立即注册</a>
         </p>
     </div>
 </div>

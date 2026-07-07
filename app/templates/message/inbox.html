@@ -14,14 +14,14 @@
                     <p class="text-secondary mb-0">最新消息：{{ chat.latest_msg }}</p>
                 </div>
                 <!-- 点击跳转对应聊天页面，携带对方用户名参数 -->
-                <a href="{{ url_for('chat_window', target=chat.username) }}" class="btn btn-primary">打开聊天</a>
+                <a href="{{ url_for('message.chat', user_id=chat.user_id) }}" class="btn btn-primary">打开聊天</a>
             </div>
         </div>
         {% endfor %}
     {% else %}
         <div class="card text-center py-5">
             <p class="text-secondary fs-5">你还没有任何私信对话</p>
-            <a href="{{ url_for('match') }}" class="btn btn-outline-primary mt-3">前往匹配页寻找同好发起私信</a>
+            <a href="{{ url_for('match.show_match') }}" class="btn btn-outline-primary mt-3">前往匹配页寻找同好发起私信</a>
         </div>
     {% endif %}
 </div>

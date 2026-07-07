@@ -9,20 +9,15 @@ profile_bp = Blueprint('profile', __name__)
 @login_required
 def profile():
     if request.method == 'POST':
-        # 获取表单数据
         nickname = request.form.get('nickname')
-        bio = request.form.get('bio')
+        bio = request.form.get('bio')  # 注意这里是 bio，不是 interest
 
-        # 更新当前用户的数据
         if nickname:
             current_user.nickname = nickname
         current_user.bio = bio
-
-        # 保存到数据库
         db.session.commit()
 
-        # 重定向回个人中心（刷新页面显示新数据）
-        return redirect(url_for('profile.profile'))
+        # 传成功消息给模板
+        return render_template('profile.html', user=current_user, msg='资料保存成功！')
 
-    # GET 请求：显示个人资料页面
     return render_template('profile.html', user=current_user)

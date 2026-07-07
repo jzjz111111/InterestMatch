@@ -3,16 +3,19 @@
 
 {% block content %}
 <div class="container" style="max-width:760px; margin-top:30px;">
-    <!-- 返回匹配列表按钮，随时切换其他用户 -->
+    <!-- 返回匹配列表按钮 -->
     <div class="mb-4">
-        <a href="{{ url_for('match') }}" class="btn btn-outline-secondary btn-sm">← 返回匹配列表</a>
+        <a href="{{ url_for('match.show_match') }}" class="btn btn-outline-secondary btn-sm">← 返回匹配列表</a>
     </div>
 
-    <!-- 对方用户信息卡片 -->
+    <!-- 对方用户信息卡片（统一使用 target_user） -->
     <div class="card mb-4">
         <div class="card-body">
             <h4>聊天对象：{{ target_user.username }}</h4>
-            <p class="mb-0">性别：{{ target_user.gender }} &nbsp;&nbsp;年龄：{{ target_user.age }}</p>
+            <p class="mb-0">
+                性别：{{ target_user.gender if target_user.gender else '未设置' }} &nbsp;&nbsp;
+                年龄：{{ target_user.age if target_user.age else '未设置' }}
+            </p>
         </div>
     </div>
 
@@ -43,10 +46,10 @@
         </div>
     </div>
 
-    <!-- 发送消息表单，提交给后端存储消息 -->
-    <form method="post">
+    <!-- 发送消息表单（统一使用 target_user.id） -->
+    <form method="post" action="{{ url_for('message.send_message', user_id=target_user.id) }}">
         <div class="d-flex gap-2">
-            <textarea name="msg_content" class="form-control required" rows="2" placeholder="输入消息..." maxlength="150"></textarea>
+            <textarea name="content" class="form-control required" rows="2" placeholder="输入消息..." maxlength="150"></textarea>
             <button type="submit" class="btn btn-primary px-4">发送</button>
         </div>
     </form>

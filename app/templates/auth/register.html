@@ -5,18 +5,17 @@
 <div class="container" style="max-width:600px;">
     <div class="card">
         <h3 class="card-title">新用户注册</h3>
-        <form method="post">
-            <!-- 用户名 增加name -->
+        <!-- 修复：显式指定 action 地址 -->
+        <form method="post" action="{{ url_for('auth.register') }}">
             <div class="form-item">
                 <label>用户名</label>
                 <input type="text" name="username" class="required" placeholder="请设置用户名">
             </div>
-            <!-- 密码 增加name -->
             <div class="form-item">
                 <label>登录密码</label>
                 <input type="password" name="password" class="required pwd" placeholder="密码至少6位">
             </div>
-            <!-- 性别单选 name="gender" -->
+            <!-- 性别字段（后端已添加对应字段） -->
             <div class="form-item">
                 <label>性别</label>
                 <div>
@@ -26,7 +25,7 @@
                     <label for="female">女</label>
                 </div>
             </div>
-            <!-- 年龄 name="age" -->
+            <!-- 年龄字段（后端已添加对应字段） -->
             <div class="form-item">
                 <label>年龄</label>
                 <input type="number" name="age" class="required" min="12" max="100" placeholder="输入年龄">
@@ -35,9 +34,14 @@
             <div class="form-item text-center mt-4">
                 <button type="submit" class="btn btn-primary w-100">注册账号</button>
             </div>
-            <p class="tip-text text-center mt-3">已有账号？<a href="{{ url_for('login') }}">去登录</a></p>
+            <!-- 修复：登录跳转链接 -->
+            <p class="tip-text text-center mt-3">已有账号？<a href="{{ url_for('auth.login') }}">去登录</a></p>
         </form>
 
+        <!-- 后端错误提示（如果有） -->
+        {% if error %}
+        <p class="text-danger text-center">{{ error }}</p>
+        {% endif %}
     </div>
 </div>
 {% endblock %}
