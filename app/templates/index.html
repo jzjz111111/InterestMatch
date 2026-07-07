@@ -1,11 +1,42 @@
-<!DOCTYPE html>
-<html lang="zh">
-<head>
-    <meta charset="UTF-8">
-    <title>兴趣匹配系统</title>
-</head>
-<body>
-    <h1>🎯 兴趣社交智能匹配系统</h1>
-    <p>项目骨架搭建成功！Flask 应用工厂模式已跑通。</p>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}首页 - 兴趣匹配系统{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- 首页主横幅 -->
+    <h1 class="card-title">兴趣匹配交友系统</h1>
+    <p class="text-secondary fs-5 my-4">
+        输入你的兴趣爱好，智能匹配拥有相同爱好的伙伴，找到志同道合的朋友
+    </p>
+    <div class="d-flex justify-content-center gap-4 mt-4">
+        <!-- 跳转登录页 -->
+        <a href="{{ url_for('login') }}" class="btn btn-primary fs-5 px-5 py-2">登录账号</a>
+        <!-- 跳转注册页 -->
+        <a href="{{ url_for('register') }}" class="btn btn-light fs-5 px-5 py-2">新用户注册</a>
+    </div>
+</div>
+
+<!-- 三大功能介绍板块 -->
+<div class="row g-4 my-5">
+    <div class="col-md-4">
+        <div class="card h-100 p-3">
+            <h4 class="text-center">填写个人兴趣</h4>
+            <p class="tip-text text-center mt-2">录入你的爱好、特长、日常偏好，生成专属兴趣标签</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 p-3">
+            <h4 class="text-center">AI智能匹配</h4>
+            <p class="tip-text text-center mt-2">通过文本相似度算法，自动推荐契合度高的用户</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 p-3">
+            <h4 class="text-center">在线私信交流</h4>
+            <p class="tip-text text-center mt-2">匹配完成后可发送私信，和同好自由聊天互动</p>
+        </div>
+    </div>
+</div>
+</div>
+{% endblock %}
+
