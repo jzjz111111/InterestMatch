@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>个人中心</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input, textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        textarea { height: 100px; resize: vertical; }
+        button { background: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #45a049; }
+        .nav { margin-bottom: 20px; }
+        .nav a { margin-right: 15px; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/">首页</a> |
+        <a href="/match">找搭子</a> |
+        <a href="/auth/logout">退出</a>
+    </div>
+    <h2>👤 个人中心</h2>
+
+    <form method="POST">
+        <div class="form-group">
+            <label>昵称</label>
+            <input type="text" name="nickname" value="{{ user.nickname }}">
+        </div>
+        <div class="form-group">
+            <label>🎯 你的兴趣描述（写一段话，越详细匹配越准）</label>
+            <textarea name="bio" placeholder="例如：我喜欢打篮球，周末经常去看电影，最近在学吉他...">{{ user.bio }}</textarea>
+        </div>
+        <button type="submit">保存资料</button>
+    </form>
+</body>
+</html>

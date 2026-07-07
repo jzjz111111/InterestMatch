@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>我的收件箱</title></head>
+<body>
+    <h2>📩 收件箱</h2>
+    <a href="/">首页</a> | <a href="/match">找搭子</a> | <a href="/auth/logout">退出</a>
+    <hr>
+
+    {% if messages %}
+        <ul style="list-style: none; padding: 0;">
+        {% for msg in messages %}
+            <li style="border-bottom: 1px solid #eee; padding: 10px 0;">
+                <!-- 未读显示红点，已读显示灰点 -->
+                <span style="color: {% if not msg.is_read %}red{% else %}gray{% endif %};">
+                    ●
+                </span>
+                来自: <strong>{{ msg.sender.nickname }}</strong>
+                <span style="color: #888; font-size: 14px;">{{ msg.timestamp.strftime('%Y-%m-%d %H:%M') }}</span>
+                <a href="{{ url_for('message.detail', msg_id=msg.id) }}">查看</a>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>📭 收件箱空空如也，快去匹配几个好友吧！</p>
+    {% endif %}
+</body>
+</html>

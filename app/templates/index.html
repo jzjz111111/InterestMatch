@@ -6,6 +6,18 @@
 </head>
 <body>
     <h1>🎯 兴趣社交智能匹配系统</h1>
+
+    <!-- 判断用户是否登录 -->
+    {% if user.is_authenticated %}
+         <p>欢迎回来，{{ user.nickname }}！
+       <a href="/profile">个人中心</a> |
+       <a href="/match">找搭子</a> |
+       <a href="/auth/logout">退出</a>
+    </p>
+    {% else %}
+        <p>请 <a href="/auth/login">登录</a> 或 <a href="/auth/register">注册</a></p>
+    {% endif %}
+
     <p>项目骨架搭建成功！Flask 应用工厂模式已跑通。</p>
 </body>
 </html>

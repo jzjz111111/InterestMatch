@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>消息详情</title></head>
+<body>
+    <h2>📄 消息详情</h2>
+    <p><strong>发件人：</strong>{{ msg.sender.nickname }}</p>
+    <p><strong>时间：</strong>{{ msg.timestamp.strftime('%Y-%m-%d %H:%M') }}</p>
+    <hr>
+    <p style="white-space: pre-wrap;">{{ msg.content }}</p>
+    <hr>
+    <a href="{{ url_for('message.inbox') }}">返回收件箱</a>
+</body>
+</html>

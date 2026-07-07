@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><title>发送消息</title></head>
+<body>
+    <h2>💬 给 {{ receiver.nickname }} 发消息</h2>
+    <form method="POST">
+        <textarea name="content" rows="5" cols="40" placeholder="说点什么吧..."></textarea><br>
+        <button type="submit">发送</button>
+    </form>
+    <a href="{{ url_for('message.inbox') }}">返回收件箱</a>
+</body>
+</html>
