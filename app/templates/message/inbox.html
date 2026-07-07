@@ -1,27 +1,28 @@
-<!DOCTYPE html>
-<html>
-<head><title>我的收件箱</title></head>
-<body>
-    <h2>📩 收件箱</h2>
-    <a href="/">首页</a> | <a href="/match">找搭子</a> | <a href="/auth/logout">退出</a>
-    <hr>
+{% extends "base.html" %}
+{% block title %}私信收件箱 - 兴趣匹配系统{% endblock %}
 
-    {% if messages %}
-        <ul style="list-style: none; padding: 0;">
-        {% for msg in messages %}
-            <li style="border-bottom: 1px solid #eee; padding: 10px 0;">
-                <!-- 未读显示红点，已读显示灰点 -->
-                <span style="color: {% if not msg.is_read %}red{% else %}gray{% endif %};">
-                    ●
-                </span>
-                来自: <strong>{{ msg.sender.nickname }}</strong>
-                <span style="color: #888; font-size: 14px;">{{ msg.timestamp.strftime('%Y-%m-%d %H:%M') }}</span>
-                <a href="{{ url_for('message.detail', msg_id=msg.id) }}">查看</a>
-            </li>
+{% block content %}
+<div class="container" style="max-width:720px;">
+    <h2 class="text-center mb-5">我的私信收件箱</h2>
+
+    {% if chat_box_list %}
+        {% for chat in chat_box_list %}
+        <div class="card mb-4">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h5>聊天对象：{{ chat.username }}</h5>
+                    <p class="text-secondary mb-0">最新消息：{{ chat.latest_msg }}</p>
+                </div>
+                <!-- 点击跳转对应聊天页面，携带对方用户名参数 -->
+                <a href="{{ url_for('chat_window', target=chat.username) }}" class="btn btn-primary">打开聊天</a>
+            </div>
+        </div>
         {% endfor %}
-        </ul>
     {% else %}
-        <p>📭 收件箱空空如也，快去匹配几个好友吧！</p>
+        <div class="card text-center py-5">
+            <p class="text-secondary fs-5">你还没有任何私信对话</p>
+            <a href="{{ url_for('match') }}" class="btn btn-outline-primary mt-3">前往匹配页寻找同好发起私信</a>
+        </div>
     {% endif %}
-</body>
-</html>
+</div>
+{% endblock %}

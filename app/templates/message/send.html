@@ -1,12 +1,54 @@
-<!DOCTYPE html>
-<html>
-<head><title>发送消息</title></head>
-<body>
-    <h2>💬 给 {{ receiver.nickname }} 发消息</h2>
-    <form method="POST">
-        <textarea name="content" rows="5" cols="40" placeholder="说点什么吧..."></textarea><br>
-        <button type="submit">发送</button>
+{% extends "base.html" %}
+{% block title %}与{{ target_user.username }}聊天 - 兴趣匹配系统{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:760px; margin-top:30px;">
+    <!-- 返回匹配列表按钮，随时切换其他用户 -->
+    <div class="mb-4">
+        <a href="{{ url_for('match') }}" class="btn btn-outline-secondary btn-sm">← 返回匹配列表</a>
+    </div>
+
+    <!-- 对方用户信息卡片 -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h4>聊天对象：{{ target_user.username }}</h4>
+            <p class="mb-0">性别：{{ target_user.gender }} &nbsp;&nbsp;年龄：{{ target_user.age }}</p>
+        </div>
+    </div>
+
+    <!-- 历史对话展示区域 -->
+    <div class="card mb-4" style="min-height: 360px; max-height: 460px; overflow-y: auto;">
+        <div class="card-body">
+            {% if chat_records %}
+                {% for msg in chat_records %}
+                    {% if msg.is_self %}
+                    <!-- 自己发送的消息：靠右蓝色气泡 -->
+                    <div class="text-end mb-3">
+                        <span class="bg-primary text-white p-2 rounded d-inline-block">{{ msg.content }}</span>
+                        <div class="text-muted small mt-1">{{ msg.send_time }}</div>
+                    </div>
+                    {% else %}
+                    <!-- 对方发来的消息：靠左灰色气泡 -->
+                    <div class="text-start mb-3">
+                        <span class="bg-light border p-2 rounded d-inline-block">{{ msg.content }}</span>
+                        <div class="text-muted small mt-1">{{ msg.send_time }}</div>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            {% else %}
+                <div class="text-center text-secondary py-5">
+                    <p>暂无聊天记录，输入下方文字发起对话</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- 发送消息表单，提交给后端存储消息 -->
+    <form method="post">
+        <div class="d-flex gap-2">
+            <textarea name="msg_content" class="form-control required" rows="2" placeholder="输入消息..." maxlength="150"></textarea>
+            <button type="submit" class="btn btn-primary px-4">发送</button>
+        </div>
     </form>
-    <a href="{{ url_for('message.inbox') }}">返回收件箱</a>
-</body>
-</html>
+</div>
+{% endblock %}
