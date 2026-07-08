@@ -15,12 +15,12 @@ def create_app(config_class=Config):
     migrate.init_app(app, db)
     login_manager.init_app(app)
 
-    # 注册蓝图（先注册 main_bp，后面我们会在 routes.py 里定义它）
-    from .routes import main_bp
-    from .auth import auth_bp
-    from .match import match_bp
-    from .profile import profile_bp
-    from .message import message_bp
+    # 注册蓝图（先注册 main_bp，后面我们会在 main.py 里定义它）
+    from app.routes.main import main_bp
+    from app.routes.auth import auth_bp
+    from app.routes.match import match_bp
+    from app.routes.profile import profile_bp
+    from app.routes.message import message_bp
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp,url_prefix='/auth')
     app.register_blueprint(match_bp)

@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_login import login_required, current_user
-from .models import Message, User
-from .extensions import db
+from app.models import Message, User
+from app.extensions import db
 from datetime import datetime
 
 message_bp = Blueprint('message', __name__)
