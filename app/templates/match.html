@@ -8,8 +8,10 @@
         <div class="card-body text-center">
             <h2 class="card-title">智能兴趣匹配</h2>
             <p class="text-secondary">系统根据你填写的兴趣，为你推荐契合度高的同好</p>
-            <!-- 改为 GET 请求，点击后刷新页面触发匹配计算 -->
-            <a href="{{ url_for('match.show_match') }}" class="btn btn-primary px-5">开始匹配</a>
+            <!-- ⭐ 改成 POST 表单提交 -->
+            <form method="post" action="{{ url_for('match.show_match') }}">
+                <button type="submit" class="btn btn-primary px-5">开始匹配</button>
+            </form>
         </div>
     </div>
 

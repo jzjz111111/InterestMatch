@@ -61,6 +61,8 @@ def preprocess_text(text):
 
 
 def get_match_result(my_bio, all_users):
+    if my_bio is None:
+        my_bio = ""
     if not my_bio or len(my_bio.strip()) == 0:
         return []
 

@@ -173,3 +173,63 @@ footer {
     color: #e74c3c;
     font-size: 13px;
 }
+/* Flex 布局工具类 */
+.d-flex {
+    display: flex;
+}
+.gap-2 {
+    gap: 10px;
+}
+.flex-1 {
+    flex: 1;
+}
+
+/* ===== 个人资料页 - 左右布局 ===== */
+.profile_row {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #e8e8e8;  /* 横线 */
+}
+
+.profile_row label {
+    width: 100px;
+    flex-shrink: 0;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 0;  /* 覆盖掉 form-item label 的 margin-bottom: 8px */
+}
+
+.profile_row > div {
+    flex: 1;
+    padding-left: 20px;
+}
+
+.profile_row > div .form-control {
+    max-width: 300px;
+}
+
+/* 最后一行不要横线 */
+.profile_row:last-child {
+    border-bottom: none;
+}
+
+/* ===== 个人资料页 - 无边框输入框 ===== */
+.profile_row .form-control {
+    border: none;
+    border-bottom: 2px solid #e0e0e0;
+    border-radius: 0;
+    padding: 4px 0;
+    background: transparent;
+    transition: border-color 0.3s;
+}
+
+.profile_row .form-control:focus {
+    outline: none;
+    border-bottom-color: #42b983;
+    box-shadow: none;
+}
+
+.profile_row .form-control:hover {
+    border-bottom-color: #999;
+}
