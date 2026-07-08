@@ -9,7 +9,10 @@ match_bp = Blueprint('match', __name__)
 @match_bp.route('/match', methods=['GET', 'POST'])
 @login_required
 def show_match():
-    my_bio = current_user.bio if current_user.bio else ""
+    # 新增：GET 请求只显示页面，不执行匹配
+    if request.method == 'GET':
+        return render_template('match.html')
+    my_bio = current_user.bio or ""
 
     # 情况1：用户没填兴趣
     if not my_bio or len(my_bio.strip()) == 0:
@@ -23,7 +26,7 @@ def show_match():
     # 获取其他用户
     other_users = User.query.filter(User.id != current_user.id).all()
     users_list = [
-        {'id': user.id, 'nickname': user.nickname, 'bio': user.bio if user.bio else ""}
+        {'id': user.id, 'nickname': user.nickname, 'bio': user.bio or ""}
         for user in other_users
     ]
 

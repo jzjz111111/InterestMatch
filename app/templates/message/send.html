@@ -3,15 +3,16 @@
 
 {% block content %}
 <div class="container" style="max-width:760px; margin-top:30px;">
-    <!-- 返回匹配列表按钮 -->
-    <div class="mb-4">
-        <a href="{{ url_for('match.show_match') }}" class="btn btn-outline-secondary btn-sm">← 返回匹配列表</a>
+    <!-- 返回按钮组 - 水平排列 -->
+    <div class="mb-4 d-flex gap-2">
+        <a href="{{ url_for('match.show_match') }}" class="btn btn-outline-secondary btn-sm flex-1">返回匹配列表</a>
+        <a href="{{ url_for('message.inbox') }}" class="btn btn-outline-secondary btn-sm flex-1">返回私信列表</a>
     </div>
 
-    <!-- 对方用户信息卡片（统一使用 target_user） -->
+    <!-- 对方用户信息卡片 -->
     <div class="card mb-4">
         <div class="card-body">
-            <h4>聊天对象：{{ target_user.username }}</h4>
+            <h4>聊天对象：{{ target_user.nickname }}</h4>
             <p class="mb-0">
                 性别：{{ target_user.gender if target_user.gender else '未设置' }} &nbsp;&nbsp;
                 年龄：{{ target_user.age if target_user.age else '未设置' }}
@@ -25,13 +26,11 @@
             {% if chat_records %}
                 {% for msg in chat_records %}
                     {% if msg.is_self %}
-                    <!-- 自己发送的消息：靠右蓝色气泡 -->
                     <div class="text-end mb-3">
                         <span class="bg-primary text-white p-2 rounded d-inline-block">{{ msg.content }}</span>
                         <div class="text-muted small mt-1">{{ msg.send_time }}</div>
                     </div>
                     {% else %}
-                    <!-- 对方发来的消息：靠左灰色气泡 -->
                     <div class="text-start mb-3">
                         <span class="bg-light border p-2 rounded d-inline-block">{{ msg.content }}</span>
                         <div class="text-muted small mt-1">{{ msg.send_time }}</div>
@@ -46,7 +45,7 @@
         </div>
     </div>
 
-    <!-- 发送消息表单（统一使用 target_user.id） -->
+    <!-- 发送消息表单 -->
     <form method="post" action="{{ url_for('message.send_message', user_id=target_user.id) }}">
         <div class="d-flex gap-2">
             <textarea name="content" class="form-control required" rows="2" placeholder="输入消息..." maxlength="150"></textarea>
