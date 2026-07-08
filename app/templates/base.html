@@ -21,19 +21,26 @@
         <!-- 导航内部容器拆分左右两组链接 -->
         <div class="container">
             <div class="nav-left">
-                <a href="{{ url_for('main.index') }}">首页</a>
-            </div>
-            <div class="nav-right">
-                {% if not current_user.is_authenticated %}
-                    <a href="{{ url_for('auth.login') }}">登录</a>
-                    <a href="{{ url_for('auth.register') }}">注册</a>
-                {% else %}
+            <!-- 首页：无论是否登录，永远显示 -->
+                  <a href="{{ url_for('main.index') }}">首页</a>
+              </div>
+              <div class="nav-right">
+
+            <!-- ========== 核心改动：加入登录状态判断 ========== -->
+                {% if current_user.is_authenticated %}
+                    <!-- 情况1：用户已登录 —— 显示这些功能菜单 -->
                     <a href="{{ url_for('profile.profile') }}">个人中心</a>
                     <a href="{{ url_for('match.show_match') }}">兴趣匹配</a>
                     <a href="{{ url_for('message.inbox') }}">私信消息</a>
-                    <a href="{{ url_for('auth.logout') }}">退出登录</a>
+                    <a href="{{ url_for('auth.logout') }}">退出</a>
+                {% else %}
+                    <!-- 情况2：用户未登录 —— 显示登录/注册入口 -->
+                    <a href="{{ url_for('auth.login') }}">登录</a>
+                    <a href="{{ url_for('auth.register') }}">注册</a>
                 {% endif %}
-            </div>
+            <!-- ================================================ -->
+             </div>
+
         </div>
     </nav>
     <div class="container">

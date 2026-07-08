@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for
 from flask_login import login_required, current_user
-from .extensions import db
+from app.extensions import db
 
 profile_bp = Blueprint('profile', __name__)
 

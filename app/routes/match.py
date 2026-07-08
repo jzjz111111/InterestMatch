@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request
 from flask_login import login_required, current_user
-from .models import User
-from .match_engine import get_match_result
+from app.models import User
+from app.match_engine import get_match_result
 
 match_bp = Blueprint('match', __name__)
 
@@ -18,6 +18,11 @@ def show_match():
     if not my_bio or len(my_bio.strip()) == 0:
         return render_template('match.html', no_bio=True)
 
+    # GET请求：只显示页面，不执行匹配
+    if request.method == 'GET':
+        return render_template('match.html')
+
+    # POST请求：执行匹配计算
     # 获取其他用户
     other_users = User.query.filter(User.id != current_user.id).all()
     users_list = [

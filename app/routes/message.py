@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_login import login_required, current_user
-from .models import Message, User
-from .extensions import db
+from app.models import Message, User
+from app.extensions import db
 from datetime import datetime
 
 message_bp = Blueprint('message', __name__)
@@ -30,7 +30,7 @@ def inbox():
             other_user = User.query.get(other_id)
             chat_dict[other_id] = {
                 'user_id': other_id,
-                'username': other_user.username,
+                'nickname': other_user.nickname,
                 'latest_msg': msg.content[:30]  # 截取前30字
             }
 
