@@ -2,7 +2,7 @@
 {% block title %}用户注册 - 兴趣匹配系统{% endblock %}
 
 {% block content %}
-<div class="container" style="max-width:600px;">
+<div class="container auth-box" style="max-width:600px;">
     <div class="card">
         <h3 class="card-title">新用户注册</h3>
         <!-- 修复：显式指定 action 地址 -->
@@ -11,31 +11,31 @@
                 <label>用户名</label>
                 <input type="text" name="username" class="required" placeholder="请设置用户名">
             </div>
-            <div class="form-item">
-                 <label>昵称</label>
-                 <input type="text" name="nickname" class="required" placeholder="请输入昵称（用于展示）" maxlength="64">
-            </div>
+<!--            <div class="form-item">-->
+<!--                 <label>昵称</label>-->
+<!--                 <input type="text" name="nickname" class="required" placeholder="请输入昵称（用于展示）" maxlength="64">-->
+<!--            </div>-->
             <div class="form-item">
                 <label>登录密码</label>
                 <input type="password" name="password" class="required pwd" placeholder="密码至少6位">
             </div>
-            <!-- 性别字段（后端已添加对应字段） -->
-            <div class="form-item">
-                <label>性别</label>
-                <div>
-                    <label style="display:inline-block; vertical-align:middle; margin-right:20px;">
-                         <input type="radio" name="gender" value="男" style="vertical-align:middle;"> 男
-                    </label>
-                    <label style="display:inline-block; vertical-align:middle; margin-right:20px;">
-                         <input type="radio" name="gender" value="女" style="vertical-align:middle;"> 女
-                    </label>
-                </div>
-            </div>
-            <!-- 年龄字段（后端已添加对应字段） -->
-            <div class="form-item">
-                <label>年龄</label>
-                <input type="number" name="age" class="required" min="12" max="100" placeholder="输入年龄">
-            </div>
+<!--            &lt;!&ndash; 性别字段（后端已添加对应字段） &ndash;&gt;-->
+<!--            <div class="form-item">-->
+<!--                <label>性别</label>-->
+<!--                <div>-->
+<!--                    <label style="display:inline-block; vertical-align:middle; margin-right:20px;">-->
+<!--                         <input type="radio" name="gender" value="男" style="vertical-align:middle;"> 男-->
+<!--                    </label>-->
+<!--                    <label style="display:inline-block; vertical-align:middle; margin-right:20px;">-->
+<!--                         <input type="radio" name="gender" value="女" style="vertical-align:middle;"> 女-->
+<!--                    </label>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            &lt;!&ndash; 年龄字段（后端已添加对应字段） &ndash;&gt;-->
+<!--            <div class="form-item">-->
+<!--                <label>年龄</label>-->
+<!--                <input type="number" name="age" class="required" min="12" max="100" placeholder="输入年龄">-->
+<!--            </div>-->
 
             <div class="form-item text-center mt-4">
                 <button type="submit" class="btn btn-primary w-100">注册账号</button>

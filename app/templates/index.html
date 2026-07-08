@@ -2,24 +2,27 @@
 {% block title %}首页 - 兴趣匹配系统{% endblock %}
 
 {% block content %}
-<div class="container">
+<div class="container ">
     <!-- 首页主横幅 -->
-    <h1 class="card-title">兴趣匹配交友系统</h1>
-    <p class="text-secondary fs-5 my-4">
-        输入你的兴趣爱好，智能匹配拥有相同爱好的伙伴，找到志同道合的朋友
-    </p>
+    <div class="home-title-group">
+        <h1 class="card-title">兴趣匹配交友系统</h1>
+        <p class="text-secondary fs-5 my-4">
+            输入你的兴趣爱好，智能匹配拥有相同爱好的伙伴，找到志同道合的朋友
+        </p>
 
-    <!-- ========== 核心改动：两种状态完全隔离 ========== -->
+        <!-- ========== 核心改动：两种状态完全隔离 ========== -->
+        {% if current_user.is_authenticated %}
+            <!-- 情况1：用户已登录 —— 展示欢迎语 + 三大功能卡片 -->
+            <div class="text-center mt-4">
+                <p class="fs-4">🎉 欢迎回来，<strong>{{ current_user.nickname }}</strong>！</p>
+            </div>
+        {% endif %}
+    </div>
     {% if current_user.is_authenticated %}
-        <!-- 情况1：用户已登录 —— 展示欢迎语 + 三大功能卡片 -->
-        <div class="text-center mt-4">
-            <p class="fs-4">🎉 欢迎回来，<strong>{{ current_user.nickname }}</strong>！</p>
-        </div>
-
         <!-- 三大功能介绍板块（只有登录后才能看到和点击） -->
         <div class="row g-4 my-5">
             <div class="col-md-4">
-                <div class="card h-100 p-3 text-center"
+                <div class="home-feature-card text-center"
                      onclick="window.location.href='{{ url_for('profile.profile') }}'"
                      style="cursor:pointer;">
                     <h4>📝 填写个人兴趣</h4>
@@ -27,7 +30,7 @@
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card h-100 p-3 text-center"
+                <div class="home-feature-card text-center"
                      onclick="window.location.href='{{ url_for('match.show_match') }}'"
                      style="cursor:pointer;">
                     <h4>🤖 AI智能匹配</h4>
@@ -35,7 +38,7 @@
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card h-100 p-3 text-center"
+                <div class="home-feature-card text-center"
                      onclick="window.location.href='{{ url_for('message.inbox') }}'"
                      style="cursor:pointer;">
                     <h4>💬 在线私信交流</h4>

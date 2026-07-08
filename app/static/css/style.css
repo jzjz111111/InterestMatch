@@ -16,6 +16,7 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    padding-top: 70px;
 }
 
 /* 主体容器居中 */
@@ -35,6 +36,10 @@ body {
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     width:100%;
     margin-top:0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
 }
 .navbar .container {
     display: flex;
@@ -58,10 +63,10 @@ body {
 
 /* 卡片通用（登录/注册/匹配用户卡片） */
 .card {
-    background: #fff;
     border-radius: 10px;
+    background: rgba(255, 255, 255, 0.7);
     box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-    padding: 25px;
+    padding: 12px;
     margin: 20px 0;
 }
 .card-title {
@@ -70,7 +75,39 @@ body {
     color: #2c3e50;
     text-align: center;
 }
+/* 登录、注册页面专用卡片样式 */
+.auth-box .card {
+    /* 1. 缩小内边距，框变紧凑 */
+    padding: 16px 20px;
+    /* 2. 透明白色背景，rgba第四个值控制透明度，0.85=轻微透明 */
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    /* 限制宽度，横向收窄 */
+    max-width: 420px;
+    margin: 40px auto;
+}
 
+/* 缩小标题间距 */
+.auth-box .card-title {
+    font-size: 20px;
+    margin-bottom: 14px;
+    color: #2c3e50;
+    text-align: center;
+}
+
+/* 缩小输入框上下间距 */
+.auth-box .form-item {
+    margin-bottom: 13px;
+}
+
+/* 缩小输入框高度 */
+.auth-box .form-item input,
+.auth-box .form-item textarea {
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(220, 220, 220, 0.4);
+}
 /* 表单输入框 */
 .form-item {
     margin-bottom: 18px;
@@ -79,6 +116,7 @@ body {
     display: block;
     margin-bottom: 8px;
     font-weight: 500;
+
 }
 .form-item input,
 .form-item textarea {
@@ -88,6 +126,7 @@ body {
     border-radius: 6px;
     font-size: 15px;
     transition: border 0.2s;
+    background: rgba(255, 255, 255, 0.8);
 }
 .form-item input:focus,
 .form-item textarea:focus {
@@ -251,4 +290,74 @@ footer {
     flex: none !important;
     margin-right: 6px;
     vertical-align: middle;
+}
+.home-title-group {
+    text-align: center; /* 内部全部文字居中 */
+}
+.home-title-group h1.card-title {
+    font-size: 26px;
+    color: #111;
+    margin-bottom: 10px;
+}
+.home-title-group > p.text-secondary {
+    font-size: 20px;
+    color: #111 !important;
+    margin-bottom: 10px;
+}
+/* 登录欢迎文字（更小、绿色区分） */
+.home-title-group .fs-4 {
+    font-size: 18px;
+    color: #208c5c;
+}
+/* 首页三大功能卡片单独样式 */
+.home-feature-card {
+    background: rgba(255, 255, 255, 0.7);  /* 半透明白色 */
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    padding: 30px 24px;
+    min-height: 260px;   /* 卡片高度，可改大 */
+    min-width: 280px;   /* 卡片最小宽度 */
+    flex: 1;            /* 自动撑宽 */
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.home-feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+}
+
+.home-feature-card h4 {
+    font-size: 20px;
+    color: #111;
+    margin-bottom: 18px;
+}
+
+.home-feature-card p.tip-text {
+    font-size: 16px;
+    color: #2c3e50;
+    line-height: 1.8;
+    padding:0 40px;
+}
+.match-feature-card {
+    background: rgba(255, 250, 200, 0.4);
+    cursor: pointer;
+    padding-bottom:16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.match-feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.match-feature-card h5 {
+    font-size: 20px;
+    color: #111;
+    margin-bottom: 18px;
+}
+/* 缩小匹配标题下方空隙，卡片自然上移 */
+h4.mb-3 {
+    margin-bottom: 8px !important;
 }

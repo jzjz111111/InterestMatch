@@ -34,12 +34,19 @@
                 </div>
             </div>
 
-            <!-- 性别（只读） -->
+            <!-- 性别（可修改） -->
             <div class="profile_row">
                 <label>性别</label>
-                <div>{{ user.gender if user.gender else '未设置' }}</div>
-            </div>
+                <div>
+                    <input type="radio" name="gender" value="男" id="male"
+                           {% if user.gender == '男' %}checked{% endif %}>
+                    <label for="male">男</label>
 
+                    <input type="radio" name="gender" value="女" id="female" class="ms-3"
+                           {% if user.gender == '女' %}checked{% endif %}>
+                    <label for="female">女</label>
+                </div>
+            </div>
             <!-- 年龄（可修改） -->
             <div class="profile_row">
                 <label>年龄</label>
@@ -52,22 +59,22 @@
             </div>
 
             <div class="tip-text mt-3 text-center">
-                用户名、性别注册后不可修改
+                用户名注册后不可修改
             </div>
         </div>
 
-        <!-- 兴趣编辑模块 -->
-        <div class="card">
-            <h4 class="card-title text-center">兴趣管理（用于智能匹配）</h4>
-            <div class="form-item">
-                <label>详细兴趣描述</label>
-                <textarea name="bio" class="required max-200" rows="6"
-                          placeholder="写下你的爱好、日常、喜欢的事物，提升匹配精准度">{{ user.bio if user.bio else '' }}</textarea>
-            </div>
-            <div class="form-item mt-4 text-center">
-                <button type="submit" class="btn btn-primary">保存修改</button>
-            </div>
-        </div>
+<!--        &lt;!&ndash; 兴趣编辑模块 &ndash;&gt;-->
+<!--        <div class="card">-->
+<!--            <h4 class="card-title text-center">兴趣管理（用于智能匹配）</h4>-->
+<!--            <div class="form-item">-->
+<!--                <label>详细兴趣描述</label>-->
+<!--                <textarea name="bio" class="required max-200" rows="6"-->
+<!--                          placeholder="写下你的爱好、日常、喜欢的事物，提升匹配精准度">{{ user.bio if user.bio else '' }}</textarea>-->
+<!--            </div>-->
+<!--            <div class="form-item mt-4 text-center">-->
+<!--                <button type="submit" class="btn btn-primary">保存修改</button>-->
+<!--            </div>-->
+<!--        </div>-->
     </form>
 </div>
 {% endblock %}

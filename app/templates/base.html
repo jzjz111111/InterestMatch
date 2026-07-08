@@ -2,13 +2,12 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>兴趣社交智能匹配系统</title>
+    <title>Title</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <!-- 新增：全局背景图样式，不改动原有css也能生效 -->
     <style>
         body {
-            background-image: url("/static/images/bg.jpg"); /* 把背景图放到static文件夹 */
+            background-image: url("/static/images/bg.jpg");
             background-size: cover;
             background-repeat: no-repeat;
             background-attachment: fixed;
@@ -17,32 +16,23 @@
     </style>
 </head>
 <body>
-     <nav class="navbar">
-        <!-- 导航内部容器拆分左右两组链接 -->
+    {# 关键：未登录时导航栏直接不显示 #}
+    {% if current_user.is_authenticated %}
+    <nav class="navbar">
         <div class="container">
             <div class="nav-left">
-            <!-- 首页：无论是否登录，永远显示 -->
-                  <a href="{{ url_for('main.index') }}">首页</a>
-              </div>
-              <div class="nav-right">
-
-            <!-- ========== 核心改动：加入登录状态判断 ========== -->
-                {% if current_user.is_authenticated %}
-                    <!-- 情况1：用户已登录 —— 显示这些功能菜单 -->
-                    <a href="{{ url_for('profile.profile') }}">个人中心</a>
-                    <a href="{{ url_for('match.show_match') }}">兴趣匹配</a>
-                    <a href="{{ url_for('message.inbox') }}">私信消息</a>
-                    <a href="{{ url_for('auth.logout') }}">退出</a>
-                {% else %}
-                    <!-- 情况2：用户未登录 —— 显示登录/注册入口 -->
-                    <a href="{{ url_for('auth.login') }}">登录</a>
-                    <a href="{{ url_for('auth.register') }}">注册</a>
-                {% endif %}
-            <!-- ================================================ -->
-             </div>
-
+                <a href="{{ url_for('main.index') }}">首页</a>
+            </div>
+            <div class="nav-right">
+                <a href="{{ url_for('profile.profile') }}">个人信息</a>
+                <a href="{{ url_for('match.show_match') }}">兴趣匹配</a>
+                <a href="{{ url_for('message.inbox') }}">私信消息</a>
+                <a href="{{ url_for('auth.logout') }}">退出登录</a>
+            </div>
         </div>
     </nav>
+    {% endif %}
+
     <div class="container">
         {% block content %}{% endblock %}
     </div>
