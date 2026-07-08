@@ -30,7 +30,7 @@ def inbox():
             other_user = User.query.get(other_id)
             chat_dict[other_id] = {
                 'user_id': other_id,
-                'username': other_user.username,
+                'nickname': other_user.nickname,
                 'latest_msg': msg.content[:30]  # 截取前30字
             }
 
