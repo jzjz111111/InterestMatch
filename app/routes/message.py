@@ -11,50 +11,70 @@ message_bp = Blueprint('message', __name__)
 @message_bp.route('/messages')
 @login_required
 def inbox():
-    # 找出所有和当前用户有过对话的人（不重复）
-    # 方法：找出所有收件人为自己 或 发件人为自己的消息，按对方ID去重
     from sqlalchemy import or_, desc
 
-    # 查询所有相关消息，按时间倒序
+    # ---------- 1. 获取左侧联系人列表（和原来一样） ----------
     all_msgs = Message.query.filter(
         or_(Message.receiver_id == current_user.id, Message.sender_id == current_user.id)
     ).order_by(desc(Message.timestamp)).all()
 
-    # 用字典记录每个对话对象的最新消息
     chat_dict = {}
     for msg in all_msgs:
-        # 找出对方ID
         other_id = msg.sender_id if msg.receiver_id == current_user.id else msg.receiver_id
-        # 如果这个对话还没记录过（由于已经按时间倒序，第一次记录的就是最新的）
         if other_id not in chat_dict:
             other_user = User.query.get(other_id)
+            # 这里前端需要 nickname，已经改好了
             chat_dict[other_id] = {
                 'user_id': other_id,
                 'nickname': other_user.nickname,
-                'latest_msg': msg.content[:30]  # 截取前30字
+                'latest_msg': msg.content[:30]
             }
-
-    # 转成列表传给前端
     chat_box_list = list(chat_dict.values())
-    return render_template('message/inbox.html', chat_box_list=chat_box_list)
 
+    # ---------- 2. 获取右侧聊天数据（根据 URL 参数 ?user_id=xxx） ----------
+    target_user = None
+    chat_records = []
+
+    user_id = request.args.get('user_id', type=int)  # 从 URL 中取 user_id
+
+    # 如果有 user_id 参数，并且这个用户存在，就查聊天记录
+    if user_id:
+        target_user = User.query.get(user_id)
+        if target_user:
+            chat_history = Message.query.filter(
+                ((Message.sender_id == current_user.id) & (Message.receiver_id == user_id)) |
+                ((Message.sender_id == user_id) & (Message.receiver_id == current_user.id))
+            ).order_by(Message.timestamp.asc()).all()
+
+            for msg in chat_history:
+                chat_records.append({
+                    'content': msg.content,
+                    'send_time': msg.timestamp.strftime('%Y-%m-%d %H:%M'),
+                    'is_self': (msg.sender_id == current_user.id)
+                })
+        else:
+            # 如果传的 user_id 无效，就清空，让页面显示“请选择聊天”
+            target_user = None
+
+    # ---------- 3. 渲染同一个页面 ----------
+    return render_template(
+        'message/inbox.html',
+        chat_box_list=chat_box_list,
+        target_user=target_user,
+        chat_records=chat_records
+    )
 # ---------- 发送消息页面（GET） + 处理发送（POST） ----------
 @message_bp.route('/messages/send/<int:user_id>', methods=['GET', 'POST'])
 @login_required
 def send_message(user_id):
-    # 获取收件人信息
     receiver = User.query.get_or_404(user_id)
 
-    # 不能给自己发消息
-    if receiver.id == current_user.id:
-        return "不能给自己发消息！", 400
-
+    # ===== 处理 POST（发送消息） =====
     if request.method == 'POST':
         content = request.form.get('content')
         if not content or len(content.strip()) == 0:
-            return "消息内容不能为空！", 400
-
-        # 创建新消息
+            # return "消息内容不能为空！", 400
+            return redirect(url_for('message.inbox',error_msg="消息不能为空"))
         new_msg = Message(
             sender_id=current_user.id,
             receiver_id=receiver.id,
@@ -63,12 +83,28 @@ def send_message(user_id):
         db.session.add(new_msg)
         db.session.commit()
 
-        # 发送成功后跳转到聊天页面
-        return redirect(url_for('message.chat', user_id=receiver.id))
+        # POST 完成后，继续往下执行，查询历史记录并渲染页面
 
-    # GET 请求：显示发送消息的页面
-    return render_template('message/send.html', target_user=receiver, chat_records=[])
+    # ===== GET 和 POST 都会执行到这里：查询历史记录 =====
+    chat_history = Message.query.filter(
+        ((Message.sender_id == current_user.id) & (Message.receiver_id == user_id)) |
+        ((Message.sender_id == user_id) & (Message.receiver_id == current_user.id))
+    ).order_by(Message.timestamp.asc()).all()
 
+    chat_records = []
+    for msg in chat_history:
+        chat_records.append({
+            'content': msg.content,
+            'send_time': msg.timestamp.strftime('%Y-%m-%d %H:%M'),
+            'is_self': (msg.sender_id == current_user.id)
+        })
+
+    return render_template(
+        'message/send.html',
+        target_user=receiver,
+        chat_records=chat_records,
+        from_page='match'  # 告诉前端“来自匹配页”
+    )
 
 # ---------- 查看消息详情（并自动标记为已读） ----------
 @message_bp.route('/messages/detail/<int:msg_id>')
@@ -93,6 +129,8 @@ def detail(msg_id):
 @login_required
 def chat(user_id):
     target_user = User.query.get_or_404(user_id)
+    # 获取来源参数，默认为inbox
+    from_page = request.args.get('_from', 'inbox')
 
     # 查询双方的聊天记录（我发给对方的 + 对方发给我的）
     chat_history = Message.query.filter(
@@ -109,4 +147,4 @@ def chat(user_id):
             'is_self': (msg.sender_id == current_user.id)
         })
 
-    return render_template('message/send.html', target_user=target_user, chat_records=chat_records)
+    return render_template('message/send.html', target_user=target_user, chat_records=chat_records, from_page=from_page)

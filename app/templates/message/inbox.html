@@ -2,27 +2,83 @@
 {% block title %}私信收件箱 - 兴趣匹配系统{% endblock %}
 
 {% block content %}
-<div class="container" style="max-width:720px;">
-    <h2 class="text-center mb-5">我的私信收件箱</h2>
-
-    {% if chat_box_list %}
-        {% for chat in chat_box_list %}
-        <div class="card mb-4">
-            <div class="card-body d-flex justify-content-between align-items-center">
-                <div>
-                    <h5>聊天对象：{{ chat.nickname }}</h5>
-                    <p class="text-secondary mb-0">最新消息：{{ chat.latest_msg }}</p>
+<div class="messenger-container">
+    <!-- 左侧：联系人列表 -->
+    <div class="messenger-sidebar">
+        <div class="sidebar-header">
+            <h5>💬 消息</h5>
+            <span class="badge bg-secondary">{{ chat_box_list|length }}</span>
+        </div>
+        <div class="sidebar-list">
+            {% if chat_box_list %}
+                {% for chat in chat_box_list %}
+                    <!-- 点击左侧联系人时，跳转到当前页面，并在 URL 后带上 ?user_id=xxx -->
+                    <a href="{{ url_for('message.inbox', user_id=chat.user_id) }}"
+                       class="contact-item {% if target_user and target_user.id == chat.user_id %}active{% endif %}">
+                        <div class="contact-avatar">{{ chat.nickname[0]|upper }}</div>
+                        <div class="contact-info">
+                            <div class="contact-name">{{ chat.nickname }}</div>
+                            <div class="contact-preview">{{ chat.latest_msg }}</div>
+                        </div>
+                    </a>
+                {% endfor %}
+            {% else %}
+                <div class="empty-contacts">
+                    <p>暂无对话</p>
+                    <a href="{{ url_for('match.show_match') }}" class="btn btn-sm btn-primary">去匹配</a>
                 </div>
-                <!-- 点击跳转对应聊天页面，携带对方用户名参数 -->
-                <a href="{{ url_for('message.chat', user_id=chat.user_id) }}" class="btn btn-primary">打开聊天</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- 右侧：聊天窗口 -->
+    <div class="messenger-chat">
+        {% if target_user %}
+            <!-- 如果选中了某个用户，显示聊天内容 -->
+            <div class="chat-header">
+                <div class="chat-user-info">
+                    <span class="chat-avatar">{{ target_user.nickname[0]|upper }}</span>
+                    <div>
+                        <h6 class="mb-0">{{ target_user.nickname }}</h6>
+                        <small>{{ target_user.gender if target_user.gender else '未知' }} · {{ target_user.age if target_user.age else '未知' }}岁</small>
+                    </div>
+                </div>
             </div>
-        </div>
-        {% endfor %}
-    {% else %}
-        <div class="card text-center py-5">
-            <p class="text-secondary fs-5">你还没有任何私信对话</p>
-            <a href="{{ url_for('match.show_match') }}" class="btn btn-outline-primary mt-3">前往匹配页寻找同好发起私信</a>
-        </div>
-    {% endif %}
+
+            <div class="chat-messages" id="chatMessages">
+                {% if chat_records %}
+                    {% set current_date = '' %}
+                    {% for msg in chat_records %}
+                        {% set msg_date = msg.send_time[:10] %}
+                        {% if msg_date != current_date %}
+                            <div class="msg-date-divider"><span>{{ msg_date }}</span></div>
+                            {% set current_date = msg_date %}
+                        {% endif %}
+                        <div class="msg-wrapper {% if msg.is_self %}msg-self{% else %}msg-other{% endif %}">
+                            <div class="msg-bubble {% if msg.is_self %}msg-bubble-self{% else %}msg-bubble-other{% endif %}">
+                                {{ msg.content }}
+                            </div>
+                            <div class="msg-time">{{ msg.send_time[11:16] }}</div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-chat"><p>暂无聊天记录，发送第一条消息吧</p></div>
+                {% endif %}
+            </div>
+
+            <div class="chat-input-area">
+                <form method="post" action="{{ url_for('message.send_message', user_id=target_user.id) }}" class="chat-input-form">
+                    <textarea name="content" class="chat-input" rows="1" placeholder="输入消息..." maxlength="150"></textarea>
+                    <button type="submit" class="btn btn-primary chat-send-btn">发送</button>
+                </form>
+            </div>
+        {% else %}
+            <!-- 如果没有选中任何人，显示占位提示 -->
+            <div class="chat-placeholder">
+                <h5>👈 选择一个联系人开始聊天</h5>
+                <p class="text-secondary">或去 <a href="{{ url_for('match.show_match') }}">匹配页</a> 认识新朋友</p>
+            </div>
+        {% endif %}
+    </div>
 </div>
 {% endblock %}

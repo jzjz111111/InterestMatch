@@ -3,27 +3,16 @@
 
 {% block content %}
 <div class="container" style="max-width:700px;">
-    <h2 class="mb-4 text-center">我的个人资料</h2>
+<!--    <h2 class="mb-4 text-center">我的个人资料</h2>-->
 
-    {% if msg %}
-        <div class="alert alert-success">{{ msg }}</div>
-    {% endif %}
-    {% if error %}
-        <div class="alert alert-danger">{{ error }}</div>
-    {% endif %}
-
-    <!-- ⭐ 整个卡片放在表单里面 -->
     <form method="post" action="{{ url_for('profile.profile') }}">
         <div class="card mb-5">
             <h4 class="card-title text-center">账号基础信息</h4>
 
-            <!-- 用户名（只读） -->
             <div class="profile_row">
                 <label>用户名</label>
                 <div>{{ user.username }}</div>
             </div>
-
-            <!-- 昵称（可修改） -->
             <div class="profile_row">
                 <label>昵称 <span class="text-muted">（展示用）</span></label>
                 <div>
@@ -33,21 +22,17 @@
                            class="form-control">
                 </div>
             </div>
-
-            <!-- 性别（可修改） -->
             <div class="profile_row">
                 <label>性别</label>
                 <div>
                     <input type="radio" name="gender" value="男" id="male"
                            {% if user.gender == '男' %}checked{% endif %}>
                     <label for="male">男</label>
-
                     <input type="radio" name="gender" value="女" id="female" class="ms-3"
                            {% if user.gender == '女' %}checked{% endif %}>
                     <label for="female">女</label>
                 </div>
             </div>
-            <!-- 年龄（可修改） -->
             <div class="profile_row">
                 <label>年龄</label>
                 <div>
@@ -57,24 +42,14 @@
                            class="form-control" style="max-width:120px;">
                 </div>
             </div>
-
             <div class="tip-text mt-3 text-center">
                 用户名注册后不可修改
             </div>
         </div>
 
-<!--        &lt;!&ndash; 兴趣编辑模块 &ndash;&gt;-->
-<!--        <div class="card">-->
-<!--            <h4 class="card-title text-center">兴趣管理（用于智能匹配）</h4>-->
-<!--            <div class="form-item">-->
-<!--                <label>详细兴趣描述</label>-->
-<!--                <textarea name="bio" class="required max-200" rows="6"-->
-<!--                          placeholder="写下你的爱好、日常、喜欢的事物，提升匹配精准度">{{ user.bio if user.bio else '' }}</textarea>-->
-<!--            </div>-->
-<!--            <div class="form-item mt-4 text-center">-->
-<!--                <button type="submit" class="btn btn-primary">保存修改</button>-->
-<!--            </div>-->
-<!--        </div>-->
+        <div class="text-center mt-3">
+            <button type="submit" class="btn btn-primary px-5">保存修改</button>
+        </div>
     </form>
 </div>
 {% endblock %}

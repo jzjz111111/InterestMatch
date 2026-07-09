@@ -1,4 +1,5 @@
-from flask import Blueprint, render_template, redirect, url_for, request
+from _testcapi import error
+from flask import Blueprint, render_template, redirect, url_for, request, session
 from flask_login import login_user, logout_user, login_required
 from app.models import User
 from app.extensions import db
@@ -19,10 +20,14 @@ def register_post():
     nickname = request.form.get('nickname', '新用户')
     gender = request.form.get('gender', '')  # 新增
     age = request.form.get('age', 0)  # 新增
+    if not username:
+        return render_template('auth/register.html', error_msg='用户名不能为空！')
+    if not password:
+        return render_template('auth/register.html', error_msg='密码不能为空！')
 
     user = User.query.filter_by(username=username).first()
     if user:
-        return '用户名已存在，请重新注册！', 400
+        return render_template('auth/register.html',error_msg='用户名已存在，请重新注册')
 
     new_user = User(
         username=username,
@@ -67,5 +72,6 @@ def login():
 @auth_bp.route('/logout')
 @login_required  # 只有登录了才能登出，防止非法操作
 def logout():
+    session.pop('match_results', None)  # 清除匹配结果
     logout_user()  # 清除会话
-    return redirect(url_for('main.index'))
+    return render_template('auth/login.html')

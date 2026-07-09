@@ -1,56 +1,54 @@
 {% extends "base.html" %}
-{% block title %}与{{ target_user.username }}聊天 - 兴趣匹配系统{% endblock %}
+{% block title %}与{{ target_user.nickname }}聊天 - 兴趣匹配系统{% endblock %}
 
 {% block content %}
-<div class="container" style="max-width:760px; margin-top:30px;">
-    <!-- 返回按钮组 - 水平排列 -->
-    <div class="mb-4 d-flex gap-2">
-        <a href="{{ url_for('match.show_match') }}" class="btn btn-outline-secondary btn-sm flex-1">返回匹配列表</a>
-        <a href="{{ url_for('message.inbox') }}" class="btn btn-outline-secondary btn-sm flex-1">返回私信列表</a>
-    </div>
 
-    <!-- 对方用户信息卡片 -->
-    <div class="card mb-4">
-        <div class="card-body">
-            <h4>聊天对象：{{ target_user.nickname }}</h4>
-            <p class="mb-0">
-                性别：{{ target_user.gender if target_user.gender else '未设置' }} &nbsp;&nbsp;
-                年龄：{{ target_user.age if target_user.age else '未设置' }}
-            </p>
+<div class="chat-container">
+    <!-- ====== 返回按钮：始终回到匹配页 ====== -->
+    <div class="chat-header">
+        <div class="chat-header-info">
+            <span class="chat-avatar">{{ target_user.nickname[0]|upper }}</span>
+            <div>
+                <h5 class="mb-0">{{ target_user.nickname }}</h5>
+                <small class="text-secondary">
+                    {{ target_user.gender if target_user.gender else '未设置' }} ·
+                    {{ target_user.age if target_user.age else '未设置' }}岁
+                </small>
+            </div>
         </div>
+        <!-- ✅ 返回按钮：固定回到匹配页 -->
+        <a href="{{ url_for('match.show_match') }}" class="btn btn-outline-secondary btn-sm">← 返回匹配列表</a>
     </div>
 
-    <!-- 历史对话展示区域 -->
-    <div class="card mb-4" style="min-height: 360px; max-height: 460px; overflow-y: auto;">
-        <div class="card-body">
-            {% if chat_records %}
-                {% for msg in chat_records %}
-                    {% if msg.is_self %}
-                    <div class="text-end mb-3">
-                        <span class="bg-primary text-white p-2 rounded d-inline-block">{{ msg.content }}</span>
-                        <div class="text-muted small mt-1">{{ msg.send_time }}</div>
+
+    <!-- ====== 历史消息列表 ====== -->
+    <div class="chat-messages" id="chatMessages">
+        {% if chat_records %}
+            {% set current_date = '' %}
+            {% for msg in chat_records %}
+                {% set msg_date = msg.send_time[:10] %}
+                {% if msg_date != current_date %}
+                    <div class="msg-date-divider"><span>{{ msg_date }}</span></div>
+                    {% set current_date = msg_date %}
+                {% endif %}
+                <div class="msg-wrapper {% if msg.is_self %}msg-self{% else %}msg-other{% endif %}">
+                    <div class="msg-bubble {% if msg.is_self %}msg-bubble-self{% else %}msg-bubble-other{% endif %}">
+                        {{ msg.content }}
                     </div>
-                    {% else %}
-                    <div class="text-start mb-3">
-                        <span class="bg-light border p-2 rounded d-inline-block">{{ msg.content }}</span>
-                        <div class="text-muted small mt-1">{{ msg.send_time }}</div>
-                    </div>
-                    {% endif %}
-                {% endfor %}
-            {% else %}
-                <div class="text-center text-secondary py-5">
-                    <p>暂无聊天记录，输入下方文字发起对话</p>
+                    <div class="msg-time">{{ msg.send_time[11:16] }}</div>
                 </div>
-            {% endif %}
-        </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-chat"><p>暂无聊天记录，发送第一条消息吧</p></div>
+        {% endif %}
     </div>
 
-    <!-- 发送消息表单 -->
-    <form method="post" action="{{ url_for('message.send_message', user_id=target_user.id) }}">
-        <div class="d-flex gap-2">
-            <textarea name="content" class="form-control required" rows="2" placeholder="输入消息..." maxlength="150"></textarea>
-            <button type="submit" class="btn btn-primary px-4">发送</button>
-        </div>
-    </form>
+    <!-- ====== 发送消息表单 ====== -->
+    <div class="chat-input-area">
+        <form method="post" action="{{ url_for('message.send_message', user_id=target_user.id) }}" class="chat-input-form">
+            <textarea name="content" class="chat-input" rows="1" placeholder="输入消息..." maxlength="150"></textarea>
+            <button type="submit" class="btn btn-primary chat-send-btn">发送</button>
+        </form>
+    </div>
 </div>
 {% endblock %}
