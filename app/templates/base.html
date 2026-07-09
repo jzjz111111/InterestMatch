@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>兴趣社交匹配系统</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
@@ -13,17 +13,33 @@
             background-attachment: fixed;
             min-height: 100vh;
         }
+        /* 首页登录状态时背景会被覆盖 */
+        body.home-logged-in {
+            background-image: none !important;
+            background-color: #e8f5e9 !important;
+            background-attachment: scroll !important;
+        }
     </style>
 </head>
-<body>
+<!-- base.html - 所有逻辑都在模板中 -->
+<body {% if request.endpoint == 'main.index' and current_user.is_authenticated %}class="home-logged-in"{% endif %}>
+    <!-- 内容 -->
     {# 关键：未登录时导航栏直接不显示 #}
     {% if current_user.is_authenticated %}
     <nav class="navbar">
         <div class="container">
-            <div class="nav-left">
-                <a href="{{ url_for('main.index') }}">首页</a>
+            <div class="brand-link">
+                <div class="brand-icon-wrapper">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}"
+                         alt="logo"
+                         class="brand-logo"
+                         onerror="this.style.display='none'">
+                    <span class="brand-icon-placeholder" style="display: none;">🤝</span>
+                </div>
+                <span class="brand-name">兴趣匹配交友系统</span>
             </div>
             <div class="nav-right">
+                <a href="{{ url_for('main.index') }}">首页</a>
                 <a href="{{ url_for('profile.profile') }}">个人信息</a>
                 <a href="{{ url_for('match.show_match') }}">兴趣匹配</a>
                 <a href="{{ url_for('message.inbox') }}">私信消息</a>
