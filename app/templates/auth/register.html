@@ -42,6 +42,9 @@
             </div>
             <!-- 修复：登录跳转链接 -->
             <p class="tip-text text-center mt-3">已有账号？<a href="{{ url_for('auth.login') }}">去登录</a></p>
+             {% if error_msg %}
+                <p class="error-tip text-center mt-2">{{ error_msg }}</p>
+             {% endif %}
         </form>
 
         <!-- 后端错误提示（如果有） -->
