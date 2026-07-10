@@ -36,11 +36,9 @@ def show_match():
 
     # 执行匹配计算
     match_results = get_match_result(my_bio, users_list)
-
+    valid_results = [item for item in match_results if item['score'] > 0]
     # 没有匹配结果
-    if not match_results:
+    if not valid_results:
         return render_template('match.html', no_match=True)
-    match_results = [item for item in match_results if item['score'] > 0]
-
     # 正常返回结果
-    return render_template('match.html', results=match_results)
+    return render_template('match.html', results=valid_results)

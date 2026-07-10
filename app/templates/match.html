@@ -5,21 +5,47 @@
 <div class="container mt-4">
     <!-- ====== 兴趣编辑 + 匹配触发（合二为一） ====== -->
     <form method="post" action="{{ url_for('match.show_match') }}">
-        <div class="card">
+        <div class="card p-4">
             <h4 class="card-title text-center">兴趣管理（用于智能匹配）</h4>
-            <div class="form-item">
-                <label>详细兴趣描述</label>
-                <textarea name="bio" class="required max-200" rows="6"
-                          placeholder="写下你的爱好、日常、喜欢的事物，提升匹配精准度">{{ current_user.bio if current_user.bio else '' }}</textarea>
+            <!-- 左右分栏布局 -->
+            <div class="row g-4">
+                <!-- 左侧：文本输入框 占7列 -->
+                <div class="col-md-7">
+                    <div class="form-item mb-0">
+                        <label>详细兴趣描述</label>
+                        <textarea id="bioInput" name="bio" class="required max-200" rows="8"
+                                  placeholder="写下你的爱好、日常、喜欢的事物，提升匹配精准度">{{ current_user.bio if current_user.bio else '' }}</textarea>
+                    </div>
+                </div>
+                <!-- 右侧：多选爱好标签 占5列 -->
+                <div class="col-md-5">
+                    <label>快速选择爱好（点击自动填入左侧）</label>
+                    <div class="hobby-group d-flex flex-wrap gap-2 mt-2">
+                        <span class="hobby-tag btn btn-outline-success">打乒乓球</span>
+                        <span class="hobby-tag btn btn-outline-success">打羽毛球</span>
+                        <span class="hobby-tag btn btn-outline-success">跑步</span>
+                        <span class="hobby-tag btn btn-outline-success">爬山</span>
+                        <span class="hobby-tag btn btn-outline-success">看电影</span>
+                        <span class="hobby-tag btn btn-outline-success">听歌</span>
+                        <span class="hobby-tag btn btn-outline-success">摄影</span>
+                        <span class="hobby-tag btn btn-outline-success">阅读</span>
+                        <span class="hobby-tag btn btn-outline-success">桌游</span>
+                        <span class="hobby-tag btn btn-outline-success">骑行</span>
+                        <span class="hobby-tag btn btn-outline-success">画画</span>
+                        <span class="hobby-tag btn btn-outline-success">电竞</span>
+                    </div>
+                    <p class="text-secondary mt-2 mb-0 tip-text">点击标签添加，重复点击移除，自动逗号分隔</p>
+                    <button type="button" class="btn btn-light w-100 mt-3" id="clearHobby">清空全部选择</button>
+                </div>
             </div>
+
             <!-- 提示文字区域 -->
             {% if no_bio %}
-                <p class="mt-2 text-danger text-center">提示：你还未填写兴趣，完善后点击下方按钮匹配</p>
+                <p class="mt-3 text-danger text-center">提示：你还未填写兴趣，完善后点击下方按钮匹配</p>
             {% elif no_match %}
-                <p class="mt-2 text-secondary text-center">提示：暂时没有和你兴趣契合的用户，可以修改兴趣后重新匹配</p>
+                <p class="mt-3 text-secondary text-center">提示：暂时没有和你兴趣契合的用户，可以修改兴趣后重新匹配</p>
             {% endif %}
             <div class="form-item mt-4 text-center">
-                <!-- ✅ 按钮文字改成“开始匹配” -->
                 <button type="submit" class="btn btn-primary px-5">开始匹配</button>
             </div>
         </div>
@@ -53,4 +79,6 @@
         </div>
     {% endif %}
 </div>
+<!-- 引入外部独立JS文件 -->
+<script src="{{ url_for('static', filename='js/hobby_select.js') }}"></script>
 {% endblock %}
