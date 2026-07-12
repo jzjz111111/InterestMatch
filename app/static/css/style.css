@@ -848,7 +848,7 @@ h4.mb-3 {
 /* ===== 轮播器 - 全屏宽度，左右留边距 ===== */
 .carousel-wrapper {
     width: 100vw;
-    height: 500px;
+    height: 600px;
     overflow: hidden;
     background: transparent;
     margin-left: calc(-50vw + 50%);
@@ -896,8 +896,8 @@ h4.mb-3 {
 
 #homeCarousel .carousel-caption h3 {
     color: #2c3e50;
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: 1.5rem;
+    font-weight: 600;
 }
 
 #homeCarousel .carousel-caption p {
@@ -966,4 +966,31 @@ h4.mb-3 {
     color: #fff;
     background-color: #42b983;
     border-color: #42b983;
+}
+/* 资讯分类按钮基础样式 */
+.category-btn-group .filter-btn {
+    border: 1px solid #198754;
+    color: #198754;
+    background: #fff;
+}
+/* 按钮选中绿色样式 */
+.category-btn-group .filter-btn.active,
+.category-btn-group .filter-btn[data-cate="all"] {
+    background-color: #198754;
+    color: #fff;
+}
+.col-md-9::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+}
+/* 美化右侧滚动条 */
+.col-md-9::-webkit-scrollbar {
+    width: 8px;
+}
+.col-md-9::-webkit-scrollbar-track {
+    background: transparent;
+}
+.col-md-9::-webkit-scrollbar-thumb {
+    background: #b0d8c4;
+    border-radius: 4px;
 }

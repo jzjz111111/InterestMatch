@@ -1,54 +1,10 @@
 {% extends "base.html" %}
-{% block title %}{% endblock %}
+{% block title %}兴趣社交匹配系统{% endblock %}
 
 {% block content %}
-{% if current_user.is_authenticated %}
-<!-- ===== 轮播器 - 全屏宽度，左右留边距 ===== -->
-<div class="carousel-wrapper">
-    <div id="homeCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000">
-        <!-- 指示器 -->
-        <div class="carousel-indicators">
-            <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="0" class="active"></button>
-            <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="1"></button>
-            <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="2"></button>
-        </div>
-
-        <div class="carousel-inner">
-            <div class="carousel-item active">
-                <img src="{{ url_for('static', filename='images/bg.jpg') }}" alt="兴趣匹配背景">
-                <div class="carousel-caption">
-                    <h3>找到志同道合的朋友</h3>
-                    <p>基于兴趣的智能匹配系统</p>
-                </div>
-            </div>
-            <div class="carousel-item">
-                <img src="{{ url_for('static', filename='images/tp1.jpg') }}" alt="兴趣匹配功能">
-                <div class="carousel-caption">
-                    <h3>AI智能匹配</h3>
-                    <p>通过文本相似度算法推荐契合度高的用户</p>
-                </div>
-            </div>
-            <div class="carousel-item">
-                <img src="{{ url_for('static', filename='images/tp2.jpg') }}" alt="在线交流">
-                <div class="carousel-caption">
-                    <h3>实时私信交流</h3>
-                    <p>和同好自由聊天互动</p>
-                </div>
-            </div>
-        </div>
-
-        <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon"></span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
-            <span class="carousel-control-next-icon"></span>
-        </button>
-    </div>
-</div>
-{% endif %}
-<!-- ===== 内容区域 - 直接在页面上，没有覆盖层 ===== -->
+<!-- 全站浅色背景容器 -->
 <div class="container">
-    <!-- 标题 -->
+    <!-- 标题区域 所有用户可见 -->
     <div class="home-title-group text-center">
         {% if current_user.is_authenticated %}
             <p class="fs-4">🎉 欢迎回来，<strong>{{ current_user.nickname }}</strong>！</p>
@@ -56,28 +12,155 @@
     </div>
 
     {% if current_user.is_authenticated %}
-        <!-- 三大功能卡片 -->
-        <div class="row g-4 my-4">
-            <div class="col-md-4">
-                <div class="home-feature-card text-center" onclick='window.location.href="{{ url_for('profile.profile') }}"'>
-                    <h4>📝 填写个人兴趣</h4>
-                    <p class="tip-text mt-2">录入你的爱好、特长、日常偏好，生成专属兴趣标签</p>
+        <!-- ===== 轮播器 ===== -->
+        <div class="carousel-wrapper mb-5">
+            <div id="homeCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="2"></button>
                 </div>
-            </div>
-            <div class="col-md-4">
-                <div class="home-feature-card text-center" onclick='window.location.href="{{ url_for('match.show_match') }}"'>
-                    <h4>🤖 AI智能匹配</h4>
-                    <p class="tip-text mt-2">通过文本相似度算法，自动推荐契合度高的用户</p>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="{{ url_for('static', filename='images/tp1.jpg') }}" alt="兴趣匹配背景">
+                        <div class="carousel-caption">
+                            <h3>找到志同道合的朋友</h3>
+                            <p>基于兴趣的智能匹配系统</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="{{ url_for('static', filename='images/tp2.jpg') }}" alt="兴趣匹配功能">
+                        <div class="carousel-caption">
+                            <h3>AI智能匹配</h3>
+                            <p>通过文本相似度算法推荐契合度高的用户</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="{{ url_for('static', filename='images/bg.jpg') }}" alt="在线交流">
+                        <div class="carousel-caption">
+                            <h3>实时私信交流</h3>
+                            <p>和同好自由聊天互动</p>
+                        </div>
+                    </div>
                 </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-target="#homeCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
             </div>
-            <div class="col-md-4">
-                <div class="home-feature-card text-center" onclick='window.location.href="{{ url_for('message.inbox') }}"'>
-                    <h4>💬 在线私信交流</h4>
-                    <p class="tip-text mt-2">匹配完成后可发送私信，和同好自由聊天互动</p>
+        </div>
+
+        <!-- ========== 通栏资讯大盒子（登录可见，统一层级） ========== -->
+        <div style="width: 100vw; margin-left: calc(-50vw + 50%); background-color: rgba(200, 235, 215, 0.6); height: 650px; overflow: hidden; padding: 60px 0;">
+            <div class="container h-100">
+                <div class="row g-5 h-100">
+                    <!-- 左侧分类栏 -->
+                    <div class="col-md-3 border-end border-success-subtle pe-4">
+                        <h4 class="text-center mb-5">校园资讯分类</h4>
+                        <div class="d-flex flex-column gap-4 category-btn-group">
+                            {% for cate in categories %}
+                            <button class="btn filter-btn w-100" data-cate="{{ cate }}">
+                                {{ cate }}
+                            </button>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <!-- 右侧推文列表 -->
+                    <div class="col-md-9" style="max-height: 540px; overflow-y: auto;">
+                        <h5 class="mb-4">公众号资讯推文</h5>
+                        <div class="tweet-wrapper">
+                            {% for cate, tweet_list in tweet_groups.items() %}
+                            <div class="tweet-block" data-target-cate="{{ cate }}">
+                                {% for tweet in tweet_list %}
+                                    {% if tweet.no_link %}
+                                        <!-- 无链接静态卡片 -->
+                                        <div class="border rounded p-4 d-flex gap-4 align-items-stretch bg-white mb-4">
+                                            <div class="flex-shrink-0" style="width: 200px; height: 200px;">
+                                                {% if tweet.cover_img %}
+                                                <img
+                                                    src="{{ url_for('static', filename='images/tweet/' + tweet.cover_img) }}"
+                                                    class="w-100 h-100 rounded object-fit-cover"
+                                                    alt="{{ tweet.title }}资讯封面"
+                                                >
+                                                {% else %}
+                                                <div class="bg-success bg-opacity-10 rounded w-100 h-100 d-flex align-items-center justify-content-center">
+                                                    <span class="text-success fs-5">资讯封面</span>
+                                                </div>
+                                                {% endif %}
+                                            </div>
+                                            <div class="flex-grow-1 d-flex flex-column justify-content-center">
+                                                <h6 class="text-dark mb-2 fs-5">{{ tweet.title }}</h6>
+                                                <p class="text-secondary mb-0">{{ tweet.desc }}</p>
+                                                <span class="text-success mt-2 small">📌 年级群通知，无外部文章</span>
+                                            </div>
+                                        </div>
+                                    {% else %}
+                                        <!-- 可跳转外链卡片 -->
+                                        <a href="{{ tweet.link }}" target="_blank" class="text-decoration-none d-block mb-4">
+                                            <div class="border rounded p-4 d-flex gap-4 align-items-start bg-white">
+                                                <div class="flex-shrink-0" style="width: 200px; height: 200px;">
+                                                    {% if tweet.cover_img %}
+                                                    <img
+                                                        src="{{ url_for('static', filename='images/tweet/' + tweet.cover_img) }}"
+                                                        class="w-100 h-100 rounded object-fit-cover"
+                                                        alt="{{ tweet.title }}封面"
+                                                    >
+                                                    {% else %}
+                                                    <div class="bg-success bg-opacity-10 rounded w-100 h-100 d-flex align-items-center justify-content-center">
+                                                        <span class="text-success fs-5">资讯封面</span>
+                                                    </div>
+                                                    {% endif %}
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="text-dark mb-2 fs-5">{{ tweet.title }}</h6>
+                                                    <p class="text-secondary mb-0">{{ tweet.desc }}</p>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    {% else %}
+        <!-- 兴趣短视频展示模块 -->
+        <div class="container mt-5 mb-5">
+            <h4 class="text-center mb-4  color-gray">兴趣爱好拓展</h4>
+            <div class="row g-4 ">
+                {% for video in video_list %}
+                <!-- 纯静态卡片，无弹窗，内置小型播放器 -->
+                <div class="col-md-4">
+                    <div class="border rounded p-4 h-100 text-center" style="background:rgba(255,255,255,0.5);">
+                        <!-- 200×300方形视频播放框，直接播放，不弹窗 -->
+                        <div class="mx-auto mb-3" style="width: 250px; height: 300px;">
+                            <video
+                                src="{{ url_for('static', filename='images/video/' + video.src) }}"
+                                class="w-100 h-100 rounded object-fit-cover"
+                                controls
+                                preload="none"
+                            ></video>
+                        </div>
+                        <h6 class="text-dark">{{ video.title }}</h6>
+                        <p class="text-secondary mt-2">{{ video.desc }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <!-- 分割线+底部提示文字 -->
+            <div class="container mt-4">
+                <hr style="background-color:rgb(146 221 187 / 0.91); height:8px; border:none;">
+                <h4 class="text-center mt-3 text-secondary">一起探索新的兴趣爱好吧</h4>
+            </div>
+        </div>
+    {% endif %}
+
+    {% if not current_user.is_authenticated %}
+        <!-- 未登录按钮 -->
         <div class="d-flex justify-content-center gap-4 mt-4">
             <a href="{{ url_for('auth.login') }}" class="btn btn-primary fs-5 px-5 py-2">登录账号</a>
             <a href="{{ url_for('auth.register') }}" class="btn btn-light fs-5 px-5 py-2">新用户注册</a>
