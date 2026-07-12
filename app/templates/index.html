@@ -50,10 +50,6 @@
 <div class="container">
     <!-- 标题 -->
     <div class="home-title-group text-center">
-        <h1 class="card-title">兴趣社交匹配系统</h1>
-        <p class="text-secondary fs-5 my-3">
-            输入你的兴趣爱好，智能匹配拥有相同爱好的伙伴，找到志同道合的朋友
-        </p>
         {% if current_user.is_authenticated %}
             <p class="fs-4">🎉 欢迎回来，<strong>{{ current_user.nickname }}</strong>！</p>
         {% endif %}

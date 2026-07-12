@@ -631,8 +631,8 @@ h4.mb-3 {
 /* ===== QQ风格的桌面双栏聊天布局 ===== */
 .messenger-container {
     display: flex;
-    height: 580px;
-    max-width: 1100px;
+    height: 630px;
+    max-width: 3000px;
     margin: 0 auto;
     background: #fff;
     border-radius: 12px;
