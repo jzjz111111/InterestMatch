@@ -3,7 +3,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     // 初始化所有轮播图
     var carousels = document.querySelectorAll('.carousel[data-bs-ride="carousel"]');
-    carousels.forEach(function(element) {
+    carousels.forEach(function (element) {
         new bootstrap.Carousel(element, {
             interval: 3000,
             wrap: true,
@@ -56,6 +56,32 @@ document.addEventListener('DOMContentLoaded', function() {
                 tag.classList.remove('btn-success');
                 tag.classList.add('btn-outline-success');
             })
+        })
+    }
+// 资讯筛选逻辑
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const allTweetBlocks = document.querySelectorAll('.tweet-block');
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+            // 清除所有按钮激活样式
+            filterButtons.forEach(b => b.classList.remove('active'));
+            // 当前点击按钮加上绿色激活
+            this.classList.add('active');
+            const selectCate = this.dataset.cate;
+            // 只展示选中分类，其余全部隐藏
+            allTweetBlocks.forEach(block => {
+                block.style.display = block.dataset.targetCate === selectCate ? 'block' : 'none';
+            })
+        })
+    })
+    // 页面加载默认自动激活第一个分类按钮
+    if (filterButtons.length > 0) {
+        filterButtons[0].classList.add('active');
+        // 默认只显示第一个分类的资讯
+        const firstCate = filterButtons[0].dataset.cate;
+        allTweetBlocks.forEach(block => {
+            block.style.display = block.dataset.targetCate === firstCate ? 'block' : 'none';
         })
     }
 });
