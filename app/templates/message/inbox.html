@@ -67,8 +67,8 @@
             </div>
 
             <div class="chat-input-area">
-                <form method="post" action="{{ url_for('message.send_message', user_id=target_user.id) }}" class="chat-input-form">
-                    <textarea name="content" class="chat-input" rows="1" placeholder="输入消息..." maxlength="150"></textarea>
+                <form id="chatInputForm" data-user-id="{{ target_user.id }}" class="chat-input-form">
+                    <textarea name="content" id="chatInput" class="chat-input" rows="1" placeholder="输入消息..." maxlength="150"></textarea>
                     <button type="submit" class="btn btn-primary chat-send-btn">发送</button>
                 </form>
             </div>

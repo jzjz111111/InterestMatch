@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash
+from flask import Blueprint, render_template, request, redirect, url_for, flash, jsonify
 from flask_login import login_required, current_user
 from app.models import Message, User
 from app.extensions import db
@@ -148,3 +148,53 @@ def chat(user_id):
         })
 
     return render_template('message/send.html', target_user=target_user, chat_records=chat_records, from_page=from_page)
+
+
+# ---------- AJAX发送消息API ----------
+@message_bp.route('/messages/send_ajax/<int:user_id>', methods=['POST'])
+@login_required
+def send_message_ajax(user_id):
+    receiver = User.query.get_or_404(user_id)
+    content = request.form.get('content')
+    
+    if not content or len(content.strip()) == 0:
+        return jsonify({'success': False, 'error': '消息内容不能为空'}), 400
+    
+    new_msg = Message(
+        sender_id=current_user.id,
+        receiver_id=receiver.id,
+        content=content.strip()
+    )
+    db.session.add(new_msg)
+    db.session.commit()
+    
+    return jsonify({
+        'success': True,
+        'message': {
+            'content': new_msg.content,
+            'send_time': new_msg.timestamp.strftime('%Y-%m-%d %H:%M'),
+            'is_self': True
+        }
+    })
+
+
+# ---------- AJAX获取聊天记录API ----------
+@message_bp.route('/messages/get_chat/<int:user_id>')
+@login_required
+def get_chat_ajax(user_id):
+    target_user = User.query.get_or_404(user_id)
+    
+    chat_history = Message.query.filter(
+        ((Message.sender_id == current_user.id) & (Message.receiver_id == user_id)) |
+        ((Message.sender_id == user_id) & (Message.receiver_id == current_user.id))
+    ).order_by(Message.timestamp.asc()).all()
+    
+    chat_records = []
+    for msg in chat_history:
+        chat_records.append({
+            'content': msg.content,
+            'send_time': msg.timestamp.strftime('%Y-%m-%d %H:%M'),
+            'is_self': (msg.sender_id == current_user.id)
+        })
+    
+    return jsonify({'success': True, 'chat_records': chat_records})

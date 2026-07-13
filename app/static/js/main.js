@@ -84,4 +84,150 @@ document.addEventListener('DOMContentLoaded', function() {
             block.style.display = block.dataset.targetCate === firstCate ? 'block' : 'none';
         })
     }
+
+    // ========== 聊天功能 ==========
+    const chatInputForm = document.getElementById('chatInputForm');
+    const chatInput = document.getElementById('chatInput');
+    const chatMessages = document.getElementById('chatMessages');
+    let currentUserId = null;
+    let pollingInterval = null;
+
+    if (chatInputForm) {
+        currentUserId = chatInputForm.dataset.userId;
+        
+        // 表单提交事件
+        chatInputForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const content = chatInput.value.trim();
+            
+            if (!content) return;
+            
+            // 使用AJAX发送消息
+            const formData = new FormData();
+            formData.append('content', content);
+            
+            fetch(`/messages/send_ajax/${currentUserId}`, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // 清空输入框
+                    chatInput.value = '';
+                    
+                    // 动态添加消息到聊天界面
+                    addMessageToChat(data.message);
+                    
+                    // 刷新聊天记录
+                    refreshChatRecords();
+                } else {
+                    alert(data.error || '发送失败');
+                }
+            })
+            .catch(error => {
+                console.error('发送消息失败:', error);
+                alert('发送失败，请重试');
+            });
+        });
+        
+        // 启动定时轮询，每3秒刷新一次聊天记录
+        startPolling();
+    }
+
+    // 添加消息到聊天界面
+    function addMessageToChat(message) {
+        // 移除空聊天提示
+        const emptyChat = chatMessages.querySelector('.empty-chat');
+        if (emptyChat) {
+            emptyChat.remove();
+        }
+        
+        // 检查是否需要添加日期分隔符
+        const msgDate = message.send_time.substring(0, 10);
+        const lastDateDivider = chatMessages.querySelector('.msg-date-divider:last-child');
+        const lastDate = lastDateDivider ? lastDateDivider.querySelector('span').textContent : '';
+        
+        if (msgDate !== lastDate) {
+            const dateDivider = document.createElement('div');
+            dateDivider.className = 'msg-date-divider';
+            dateDivider.innerHTML = `<span>${msgDate}</span>`;
+            chatMessages.appendChild(dateDivider);
+        }
+        
+        // 创建消息元素
+        const msgWrapper = document.createElement('div');
+        msgWrapper.className = `msg-wrapper ${message.is_self ? 'msg-self' : 'msg-other'}`;
+        
+        const msgBubble = document.createElement('div');
+        msgBubble.className = `msg-bubble ${message.is_self ? 'msg-bubble-self' : 'msg-bubble-other'}`;
+        msgBubble.textContent = message.content;
+        
+        const msgTime = document.createElement('div');
+        msgTime.className = 'msg-time';
+        msgTime.textContent = message.send_time.substring(11, 16);
+        
+        msgWrapper.appendChild(msgBubble);
+        msgWrapper.appendChild(msgTime);
+        chatMessages.appendChild(msgWrapper);
+        
+        // 滚动到底部
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // 刷新聊天记录
+    function refreshChatRecords() {
+        if (!currentUserId) return;
+        
+        fetch(`/messages/get_chat/${currentUserId}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // 清空当前聊天记录
+                    chatMessages.innerHTML = '';
+                    
+                    if (data.chat_records.length === 0) {
+                        chatMessages.innerHTML = '<div class="empty-chat"><p>暂无聊天记录，发送第一条消息吧</p></div>';
+                        return;
+                    }
+                    
+                    // 重新添加所有消息
+                    let currentDate = '';
+                    data.chat_records.forEach(msg => {
+                        const msgDate = msg.send_time.substring(0, 10);
+                        
+                        if (msgDate !== currentDate) {
+                            const dateDivider = document.createElement('div');
+                            dateDivider.className = 'msg-date-divider';
+                            dateDivider.innerHTML = `<span>${msgDate}</span>`;
+                            chatMessages.appendChild(dateDivider);
+                            currentDate = msgDate;
+                        }
+                        
+                        addMessageToChat(msg);
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('刷新聊天记录失败:', error);
+            });
+    }
+
+    // 启动定时轮询
+    function startPolling() {
+        if (pollingInterval) {
+            clearInterval(pollingInterval);
+        }
+        
+        pollingInterval = setInterval(() => {
+            refreshChatRecords();
+        }, 3000); // 每3秒刷新一次
+    }
+
+    // 页面卸载时清除轮询
+    window.addEventListener('beforeunload', function() {
+        if (pollingInterval) {
+            clearInterval(pollingInterval);
+        }
+    });
 });
